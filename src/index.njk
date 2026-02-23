@@ -1,0 +1,302 @@
+---
+layout: base.njk
+title: Bella Forno | Pizzaria Artesanal
+---
+
+<header class="hero" id="topo">
+  <nav class="nav container" aria-label="Navegação principal">
+    <a class="brand" href="#topo">Bella Forno</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#destaques">Destaques</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#checkout">Checkout</a></li>
+      </ul>
+
+      <div class="cart" id="cart">
+        <button class="cart-toggle" aria-label="Ver pedido atual">
+          <span aria-hidden="true">🛒</span>
+          <span>Pedido</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+
+        <div class="cart-popover" aria-live="polite">
+          <p class="cart-empty" id="cart-empty">Seu carrinho está vazio.</p>
+          <ul class="cart-items" id="cart-items"></ul>
+          <div class="cart-actions">
+            <button class="cart-clear" id="cart-clear" type="button">Limpar carrinho</button>
+          </div>
+          <p class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></p>
+          <a
+            id="checkout-link"
+            class="btn btn-primary cart-checkout"
+            href="https://wa.me/5551998128498?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            >Finalizar no WhatsApp</a
+          >
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero-content container">
+    <p class="eyebrow">Massa de fermentação natural · Forno a lenha</p>
+    <h1>Pizza artesanal com sabor de Nápoles no coração da cidade.</h1>
+    <p class="lead">
+      Ingredientes frescos, borda perfeita e uma experiência acolhedora para quem ama pizza de verdade.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#cardapio">Ver cardápio</a>
+      <a class="btn btn-ghost" href="#reserva">Fazer reserva</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="destaques">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Favoritas da casa</p>
+        <h2>Destaques da semana</h2>
+      </div>
+
+      <div class="cards three-cols">
+        <article class="card pizza-card">
+          <h3>Margherita D.O.P.</h3>
+          <p>Molho de tomate San Marzano, mozzarella de búfala, manjericão fresco e azeite extra virgem.</p>
+          <p class="price">R$ 59</p>
+        </article>
+
+        <article class="card pizza-card">
+          <h3>Calabresa Defumada</h3>
+          <p>Calabresa artesanal, cebola roxa, fior di latte e toque de pimenta calabresa.</p>
+          <p class="price">R$ 63</p>
+        </article>
+
+        <article class="card pizza-card">
+          <h3>Trufada Funghi</h3>
+          <p>Mix de cogumelos salteados, creme suave, parmesão curado e azeite trufado.</p>
+          <p class="price">R$ 69</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="cardapio">
+    <div class="container menu-grid">
+      <div>
+        <p class="eyebrow">Cardápio completo (mock)</p>
+        <h2>Monte seu pedido</h2>
+        <p>
+          Escolha tamanho e quantidade de cada pizza. O checkout abre direto no WhatsApp com o pedido detalhado.
+        </p>
+      </div>
+
+      <div class="menu-catalog" role="list" aria-label="Itens do cardápio">
+        <article class="card menu-card" role="listitem">
+          <h3>Margherita Clássica</h3>
+          <p>Tomate italiano, mozzarella fior di latte e manjericão fresco.</p>
+          <form class="add-form" data-name="Margherita Clássica">
+            <label class="sr-only" for="size-margherita">Tamanho</label>
+            <select id="size-margherita" class="size-select" name="size">
+              <option value="Média" data-price="52">Média · R$ 52</option>
+              <option value="Grande" data-price="64">Grande · R$ 64</option>
+            </select>
+            <label class="sr-only" for="qty-margherita">Quantidade</label>
+            <input id="qty-margherita" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Calabresa Especial</h3>
+          <p>Calabresa artesanal, cebola roxa e toque de pimenta calabresa.</p>
+          <form class="add-form" data-name="Calabresa Especial">
+            <label class="sr-only" for="size-calabresa">Tamanho</label>
+            <select id="size-calabresa" class="size-select" name="size">
+              <option value="Média" data-price="54">Média · R$ 54</option>
+              <option value="Grande" data-price="66">Grande · R$ 66</option>
+            </select>
+            <label class="sr-only" for="qty-calabresa">Quantidade</label>
+            <input id="qty-calabresa" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Quatro Queijos</h3>
+          <p>Mozzarella, gorgonzola, parmesão e provolone gratinado.</p>
+          <form class="add-form" data-name="Quatro Queijos">
+            <label class="sr-only" for="size-queijos">Tamanho</label>
+            <select id="size-queijos" class="size-select" name="size">
+              <option value="Média" data-price="56">Média · R$ 56</option>
+              <option value="Grande" data-price="68">Grande · R$ 68</option>
+            </select>
+            <label class="sr-only" for="qty-queijos">Quantidade</label>
+            <input id="qty-queijos" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Diavola Picante</h3>
+          <p>Salame italiano, molho de tomate rústico e pimenta fresca.</p>
+          <form class="add-form" data-name="Diavola Picante">
+            <label class="sr-only" for="size-diavola">Tamanho</label>
+            <select id="size-diavola" class="size-select" name="size">
+              <option value="Média" data-price="57">Média · R$ 57</option>
+              <option value="Grande" data-price="70">Grande · R$ 70</option>
+            </select>
+            <label class="sr-only" for="qty-diavola">Quantidade</label>
+            <input id="qty-diavola" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Portuguesa Premium</h3>
+          <p>Presunto, ovo, cebola, azeitona preta e mozzarella cremosa.</p>
+          <form class="add-form" data-name="Portuguesa Premium">
+            <label class="sr-only" for="size-portuguesa">Tamanho</label>
+            <select id="size-portuguesa" class="size-select" name="size">
+              <option value="Média" data-price="55">Média · R$ 55</option>
+              <option value="Grande" data-price="67">Grande · R$ 67</option>
+            </select>
+            <label class="sr-only" for="qty-portuguesa">Quantidade</label>
+            <input id="qty-portuguesa" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Frango com Catupiry</h3>
+          <p>Frango desfiado temperado e catupiry original.</p>
+          <form class="add-form" data-name="Frango com Catupiry">
+            <label class="sr-only" for="size-frango">Tamanho</label>
+            <select id="size-frango" class="size-select" name="size">
+              <option value="Média" data-price="58">Média · R$ 58</option>
+              <option value="Grande" data-price="72">Grande · R$ 72</option>
+            </select>
+            <label class="sr-only" for="qty-frango">Quantidade</label>
+            <input id="qty-frango" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Napolitana</h3>
+          <p>Tomate, alho confitado, parmesão curado e orégano fresco.</p>
+          <form class="add-form" data-name="Napolitana">
+            <label class="sr-only" for="size-napolitana">Tamanho</label>
+            <select id="size-napolitana" class="size-select" name="size">
+              <option value="Média" data-price="51">Média · R$ 51</option>
+              <option value="Grande" data-price="62">Grande · R$ 62</option>
+            </select>
+            <label class="sr-only" for="qty-napolitana">Quantidade</label>
+            <input id="qty-napolitana" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Caprese Burrata</h3>
+          <p>Tomate assado, pesto de manjericão e burrata cremosa.</p>
+          <form class="add-form" data-name="Caprese Burrata">
+            <label class="sr-only" for="size-caprese">Tamanho</label>
+            <select id="size-caprese" class="size-select" name="size">
+              <option value="Média" data-price="60">Média · R$ 60</option>
+              <option value="Grande" data-price="74">Grande · R$ 74</option>
+            </select>
+            <label class="sr-only" for="qty-caprese">Quantidade</label>
+            <input id="qty-caprese" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Trufada Funghi</h3>
+          <p>Mix de cogumelos, parmesão e azeite trufado.</p>
+          <form class="add-form" data-name="Trufada Funghi">
+            <label class="sr-only" for="size-trufada">Tamanho</label>
+            <select id="size-trufada" class="size-select" name="size">
+              <option value="Média" data-price="63">Média · R$ 63</option>
+              <option value="Grande" data-price="77">Grande · R$ 77</option>
+            </select>
+            <label class="sr-only" for="qty-trufada">Quantidade</label>
+            <input id="qty-trufada" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+
+        <article class="card menu-card" role="listitem">
+          <h3>Chocolate com Morango</h3>
+          <p>Massa fina com creme de chocolate e morangos frescos.</p>
+          <form class="add-form" data-name="Chocolate com Morango">
+            <label class="sr-only" for="size-doce">Tamanho</label>
+            <select id="size-doce" class="size-select" name="size">
+              <option value="Média" data-price="49">Média · R$ 49</option>
+              <option value="Grande" data-price="61">Grande · R$ 61</option>
+            </select>
+            <label class="sr-only" for="qty-doce">Quantidade</label>
+            <input id="qty-doce" class="qty-input" type="number" min="1" max="10" value="1" name="qty" />
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre">
+    <div class="container about">
+      <div>
+        <p class="eyebrow">Nossa essência</p>
+        <h2>Receitas simples, execução impecável.</h2>
+        <p>
+          Trabalhamos com farinha italiana, longa fermentação e ingredientes sazonais para entregar sabor, textura e leveza.
+        </p>
+      </div>
+
+      <div class="about-stats">
+        <article class="stat">
+          <h3>48h</h3>
+          <p>Fermentação natural da massa.</p>
+        </article>
+        <article class="stat">
+          <h3>+20</h3>
+          <p>Sabores autorais e clássicos.</p>
+        </article>
+        <article class="stat">
+          <h3>4.9★</h3>
+          <p>Avaliação média dos clientes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="checkout">
+    <div class="container cta-wrap">
+      <div>
+        <p class="eyebrow">Checkout rápido</p>
+        <h2>Finalize o pedido no WhatsApp</h2>
+        <p>Conferimos seu carrinho e abrimos a conversa já com o pedido completo.</p>
+      </div>
+      <a
+        id="checkout-link-main"
+        class="btn btn-primary"
+        href="https://wa.me/5551998128498?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido."
+        target="_blank"
+        rel="noopener noreferrer"
+        >Ir para o WhatsApp</a
+      >
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-wrap">
+    <p>© 2026 Bella Forno Pizzaria</p>
+    <a href="#topo">Voltar ao topo</a>
+  </div>
+</footer>
